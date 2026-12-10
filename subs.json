@@ -6,5 +6,12 @@
       "p256dh": "BENB2cmwXtKILu02EkVt9Y331Kuyptef5ROCyheCEo_Ae4oG1nWwHcNRB1GFhL8M1j1oBZj87JTLEzJi2CWX_h8",
       "auth": "IE-fyCuJCWGV_6Xca96Rhg"
     }
+  },
+  {
+    "endpoint": "https://web.push.apple.com/QCBUmtE0gBS-JNfFNGu02EDDalL4JTsJotAn6rpfWMa2MKNG1p0_D6XtS0y64GD_Bjh8yiXXtgRdLXnHVKm_EJHg2r8dhs1W15t4MA8UT1wYvgtxjOY9pCZRdkuBI3EDQI6eoj8rsCc3Ytu3W03SSIP8_owJbCsPUYLuRH3zTDc",
+    "keys": {
+      "p256dh": "BBZwosqYhiSz3SaKGh7175sSMWvdGOpi2evtyM5p9yMW2tjbwmwnxZkhsVaY8HihqBEtth5YPU3Xm6T3fGo4W4g",
+      "auth": "ktIZwLh7hu4PSebWFIdbfA"
+    }
   }
 ]
