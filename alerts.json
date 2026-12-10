@@ -1,21 +1,4 @@
 {
   "actualizado": "10 dic, 03:11",
-  "alertas": [
-    {
-      "id": "prueba-app-2",
-      "tipo": "sorteo",
-      "titulo": "PRUEBA: sorteo THE ONE abierto",
-      "plazo": "2026-12-20",
-      "resumen": "Aviso de prueba. No es real.",
-      "pasos": [
-        "Si ves arriba «BABYMETAL Radar» y debajo el resumen, todo funciona"
-      ],
-      "enlaces": [
-        {
-          "texto": "Abrir THE ONE",
-          "url": "https://babymetal.com/theone_en"
-        }
-      ]
-    }
-  ]
+  "alertas": []
 }
