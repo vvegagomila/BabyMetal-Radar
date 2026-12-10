@@ -26,7 +26,6 @@ jobs:
       - run: npm install --no-save web-push@3.6.7
       - run: node scripts/watch.mjs
         env:
-          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
       - name: Guardar cambios
         run: |

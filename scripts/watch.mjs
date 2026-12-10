@@ -82,7 +82,7 @@ const limite = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
 data.alertas = data.alertas.filter((a) => !(a.plazo && a.plazo < hoy) && !(a.id?.startsWith('web-') && a.creado && a.creado < limite));
 
 // 2) Enviar notificaciones de avisos nuevos
-const pub = process.env.VAPID_PUBLIC, priv = process.env.VAPID_PRIVATE;
+const pub = process.env.VAPID_PUBLIC || 'BLq4fiZfcmPL1OFYiKaXcEmkq3WaJrHjGeb_dAX8YnXFhYOPOeTMXNm5acRPzUWhT8EZ1SiYlpCjFenUG8uzTZs', priv = process.env.VAPID_PRIVATE;
 const pendientes = data.alertas.filter((a) => a.id && !state.sent.includes(a.id));
 if (pendientes.length && subs.length && pub && priv) {
   webpush.setVapidDetails('mailto:radar@example.com', pub, priv);
