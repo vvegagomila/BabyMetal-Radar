@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BABYMETAL Radar</title>
+<meta name="description" content="Avisos de entradas, sorteos y conciertos de BABYMETAL">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BABYMETAL Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#111;--line:#333;--ink:#f5f5f5;--mute:#a8a8a8;--hi:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--hi)}
+button{font:inherit;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--hi);background:var(--hi);color:#000;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.top img{width:40px;height:40px;border-radius:10px}.top h1{font-size:20px;flex:1}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+.calm{text-align:center;padding:16px 0}
+.calm img{width:min(300px,70vw);border-radius:28px;filter:drop-shadow(0 18px 40px rgba(255,255,255,.15))}
+.calm h2{font-size:34px;margin-top:16px}.calm p{color:var(--mute);max-width:44ch;margin:10px auto 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.box h2{font-size:22px;margin-bottom:8px}.box ol{padding-left:1.3em;margin:8px 0 0}.box li{margin:6px 0}
+textarea{width:100%;min-height:110px;margin-top:12px;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:13px ui-monospace,monospace}
+.count{font-family:"Dela Gothic One",sans-serif;font-size:32px;margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--hi);border-radius:18px;padding:20px;margin-bottom:18px}
+.card.focus{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.kind{display:inline-block;background:var(--hi);color:#000;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}
+.card h2{font-size:26px;margin:10px 0 6px}.due{font-weight:700;font-size:17px}
+.card ol{margin:14px 0 0;padding-left:1.3em}.card li{margin:6px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:var(--hi);color:#000;text-decoration:none;font-weight:700}
+.links a.alt{background:transparent;color:var(--ink);border:2px solid var(--hi)}
+.muted{color:var(--mute)}.small{font-size:13px}.ok{color:#9be59b}
+</style>
+</head>
+<body>
+<header class="top"><img src="icons/icon-192.png" alt=""><h1>BABYMETAL Radar</h1><span class="small muted" id="updated"></span></header>
+<main>
+  <div id="setup"></div>
+  <div id="view"></div>
+</main>
+<script>
+{
+const VAPID = 'BLq4fiZfcmPL1OFYiKaXcEmkq3WaJrHjGeb_dAX8YnXFhYOPOeTMXNm5acRPzUWhT8EZ1SiYlpCjFenUG8uzTZs';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND = {sorteo:'🎟️ Sorteo / preventa', venta:'🛒 Venta de entradas', concierto:'🦊 Concierto anunciado', especial:'⭐ Show especial', rareza:'🎸 Rareza', anuncio:'📢 Anuncio oficial'};
+const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+function left(d){ if(!d) return ''; const p = String(d).split('-'); if(p.length < 3) return esc(d);
+  const t = new Date(+p[0], +p[1]-1, +p[2], 23, 59); const n = Math.ceil((t - new Date()) / 864e5);
+  const m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+p[1]-1];
+  return `Hasta el ${+p[2]} ${m}` + (n >= 0 ? ` · ${n === 0 ? '¡último día!' : n === 1 ? 'queda 1 día' : `quedan ${n} días`}` : ' · plazo cerrado'); }
+
+async function load(){
+  try{
+    const r = await fetch('alerts.json?t=' + Date.now(), {cache:'no-store'}); const d = await r.json();
+    $('updated').textContent = d.actualizado ? 'Revisado ' + d.actualizado : '';
+    const al = d.alertas || [];
+    if(!al.length){
+      $('view').innerHTML = `<div class="calm"><img src="icons/icon-512.png" alt=""><h2>Todo tranquilo</h2><p>No hay nada que hacer ahora. Te aviso en cuanto se abra un sorteo o se anuncie algo que merezca la pena.</p></div>`;
+    } else {
+      const focus = decodeURIComponent(location.hash.slice(1));
+      $('view').innerHTML = `<p class="count">${al.length === 1 ? 'Tienes 1 cosa que hacer' : `Tienes ${al.length} cosas que hacer`}</p>` + al.map((a) => `
+        <article class="card${a.id === focus ? ' focus' : ''}" id="a-${esc(a.id)}">
+          <span class="kind">${esc(KIND[a.tipo] || 'Aviso')}</span>
+          <h2>${esc(a.titulo)}</h2>
+          ${a.plazo ? `<div class="due">${left(a.plazo)}</div>` : ''}
+          ${a.resumen ? `<p>${esc(a.resumen)}</p>` : ''}
+          ${(a.pasos || []).length ? `<ol>${a.pasos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}
+          <div class="links">${(a.enlaces || []).filter((l) => /^https:\/\//.test(l.url || '')).map((l, i) => `<a class="${i ? 'alt' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto || 'Abrir')} →</a>`).join('')}</div>
+        </article>`).join('');
+      if(focus){ const el = document.getElementById('a-' + focus); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }
+  }catch(e){ $('view').innerHTML = `<div class="calm"><img src="icons/icon-512.png" alt=""><h2>Sin conexión</h2><p>No se pudieron cargar los avisos.</p></div>`; }
+}
+
+function b64(s){ const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); }
+
+async function setup(){
+  const box = $('setup');
+  if(!('serviceWorker' in navigator)) return;
+  const reg = await navigator.serviceWorker.register('sw.js');
+  if(isIOS && !standalone){
+    box.innerHTML = `<div class="box"><h2>Instálala en tu iPhone</h2><ol><li>Pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha).</li><li>Elige <b>Añadir a pantalla de inicio</b> y pulsa <b>Añadir</b>.</li><li>Abre <b>BABYMETAL Radar</b> desde la pantalla de inicio y activa los avisos ahí.</li></ol></div>`;
+    return;
+  }
+  if(!('PushManager' in window)){ box.innerHTML = `<div class="box"><h2>Este navegador no admite avisos</h2><p class="muted">En el Mac usa Safari: Archivo → Añadir al Dock, y ábrela desde el Dock.</p></div>`; return; }
+  const sub = await reg.pushManager.getSubscription();
+  if(sub && Notification.permission === 'granted'){ showCode(sub, true); return; }
+  box.innerHTML = `<div class="box"><h2>Activa los avisos</h2><p class="muted">Te llegarán con el nombre BABYMETAL Radar y esta máscara.</p><button id="on">Activar avisos</button></div>`;
+  $('on').onclick = async () => {
+    try{
+      const perm = await Notification.requestPermission();
+      if(perm !== 'granted'){ box.querySelector('p').textContent = 'Has rechazado los avisos. Actívalos en Ajustes → Notificaciones → BABYMETAL Radar.'; return; }
+      const s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64(VAPID)});
+      showCode(s, false);
+    }catch(e){ box.querySelector('p').textContent = 'No se pudo activar: ' + e.message; }
+  };
+}
+function showCode(sub, already){
+  const code = JSON.stringify(sub);
+  $('setup').innerHTML = `<div class="box"><h2>${already ? 'Avisos activados' : '¡Avisos activados!'}</h2>
+    <p class="muted">${already ? 'Si aún no lo has hecho, ' : 'Último paso: '}copia este código y pégaselo a Claude en el chat. Sin él no te pueden llegar los avisos.</p>
+    <button id="copy">Copiar código</button> <button class="ghost" id="hide">Ya se lo he pasado</button>
+    <textarea readonly id="code">${esc(code)}</textarea></div>`;
+  try{ if(localStorage.getItem('bm_code_sent') === code) $('setup').innerHTML = ''; }catch(e){}
+  const c = $('copy'); if(c) c.onclick = async () => { try{ await navigator.clipboard.writeText(code); c.textContent = '¡Copiado!'; }catch(e){ $('code').select(); } };
+  const h = $('hide'); if(h) h.onclick = () => { try{ localStorage.setItem('bm_code_sent', code); }catch(e){} $('setup').innerHTML = ''; };
+}
+load(); setup();
+window.addEventListener('hashchange', load);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) load(); });
+}
+</script>
+</body>
+</html>
