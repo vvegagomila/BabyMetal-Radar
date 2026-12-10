@@ -90,9 +90,10 @@ if (pendientes.length && subs.length && pub && priv) {
   for (const s of subs) {
     let ok = true;
     for (const a of pendientes) {
-      const body = (a.resumen || '') + (a.plazo ? ' · Plazo: ' + a.plazo.split('-').reverse().join('/') : '');
+      const plazo = a.plazo ? ' · hasta el ' + a.plazo.split('-').slice(1).reverse().join('/') : '';
+      const body = ('🦊 ' + a.titulo + plazo).slice(0, 140);
       try {
-        await webpush.sendNotification(s, JSON.stringify({ id: a.id, title: '🦊 ' + a.titulo, body: body.slice(0, 180) }), { TTL: 86400, urgency: 'high' });
+        await webpush.sendNotification(s, JSON.stringify({ id: a.id, title: 'BABYMETAL Radar', body }), { TTL: 86400, urgency: 'high' });
         console.log('Enviado', a.id);
       } catch (e) {
         console.log('Fallo al enviar', a.id, e.statusCode, e.body);

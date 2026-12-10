@@ -2,14 +2,13 @@
   "actualizado": "10 dic, 03:09",
   "alertas": [
     {
-      "id": "prueba-app-1",
+      "id": "prueba-app-2",
       "tipo": "sorteo",
       "titulo": "PRUEBA: sorteo THE ONE abierto",
       "plazo": "2026-12-20",
-      "resumen": "Aviso de prueba de BABYMETAL Radar. No es real.",
+      "resumen": "Aviso de prueba. No es real.",
       "pasos": [
-        "Si te ha llegado con la máscara y el nombre BABYMETAL Radar, todo funciona",
-        "Toca el botón para comprobar que se abre el enlace directo"
+        "Si ves arriba «BABYMETAL Radar» y debajo el resumen, todo funciona"
       ],
       "enlaces": [
         {
