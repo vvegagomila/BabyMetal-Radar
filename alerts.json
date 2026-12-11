@@ -1,4 +1,23 @@
 {
-  "actualizado": "11 dic, 04:43",
-  "alertas": []
+  "actualizado": "11 dic, 06:43",
+  "alertas": [
+    {
+      "id": "web-311566",
+      "tipo": "concierto",
+      "titulo": "Anuncio de concierto",
+      "creado": "2026-12-11",
+      "resumen": "Anuncio oficial: 2026.12.09 \"Sunset Kiss (feat. Polyphia) (LIVE FROM SAITAMA SUPER ARENA)\" is available on YouTube!!",
+      "pasos": [
+        "Abre el anuncio oficial y mira las fechas del plazo",
+        "Si es un sorteo de THE ONE, entra con tu cuenta y apúntate cuanto antes",
+        "Claude revisará los detalles en su próxima pasada y añadirá los pasos exactos"
+      ],
+      "enlaces": [
+        {
+          "texto": "Abrir anuncio oficial",
+          "url": "https://babymetal.com/mob/news/diarKijiShw.php?site=TO&ima=4352&id=311566&lang=en"
+        }
+      ]
+    }
+  ]
 }
