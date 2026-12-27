@@ -1,23 +1,4 @@
 {
-  "actualizado": "27 dic, 00:37",
-  "alertas": [
-    {
-      "id": "web-311229",
-      "tipo": "anuncio",
-      "titulo": "Novedad del club THE ONE",
-      "creado": "2026-12-12",
-      "resumen": "Anuncio oficial: 2026.12.12 NEW BABYMETAL x VANS コラボレーションアイテム THE ONE限定 キーホルダーの再販決定!!",
-      "pasos": [
-        "Abre el anuncio oficial y mira las fechas del plazo",
-        "Si es un sorteo de THE ONE, entra con tu cuenta y apúntate cuanto antes",
-        "Claude revisará los detalles en su próxima pasada y añadirá los pasos exactos"
-      ],
-      "enlaces": [
-        {
-          "texto": "Abrir anuncio oficial",
-          "url": "https://babymetal.com/mob/news/diarKijiShw.php?site=TO&ima=0655&id=311229&lang=ja"
-        }
-      ]
-    }
-  ]
+  "actualizado": "27 dic, 01:59",
+  "alertas": []
 }
